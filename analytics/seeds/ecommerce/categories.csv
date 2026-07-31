@@ -1,0 +1,17 @@
+id,name,parent_id,description
+1,Electronics,,Electronic devices and accessories
+2,Computers,1,Desktop and laptop computers
+3,Laptops,2,Portable computing devices
+4,Desktops,2,Stationary computing systems
+5,Smartphones,1,Mobile phones and accessories
+6,Tablets,1,Tablet devices
+7,Home & Garden,,Home improvement and garden supplies
+8,Furniture,7,Indoor and outdoor furniture
+9,Kitchen,7,Kitchen appliances and accessories
+10,Clothing,,Apparel and fashion
+11,Mens,10,Mens clothing and accessories
+12,Womens,10,Womens clothing and accessories
+13,Accessories,10,Fashion accessories
+14,Books,,Physical and digital books
+15,Fiction,14,Fiction literature
+16,Non-Fiction,14,Non-fiction literature

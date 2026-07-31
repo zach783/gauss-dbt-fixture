@@ -1,0 +1,111 @@
+version: 2
+
+sources:
+  - name: ecommerce_raw
+    description: E-commerce seed data for evaluation testing
+    schema: "{{ target.schema }}_ecommerce_raw"
+    tables:
+      - name: regions
+        description: Geographic regions (intentionally missing country relationship - GAP_004)
+        columns:
+          - name: id
+            description: Unique region identifier
+            tests:
+              - unique
+              - not_null
+          - name: name
+            description: Region display name
+
+      - name: categories
+        description: Hierarchical product categories
+        columns:
+          - name: id
+            description: Unique category identifier
+            tests:
+              - unique
+              - not_null
+          - name: name
+            description: Category name
+          - name: parent_id
+            description: Parent category ID for hierarchy
+          - name: description
+            description: Category description
+
+      - name: products
+        description: Product catalog
+        columns:
+          - name: id
+            description: Unique product identifier
+            tests:
+              - unique
+              - not_null
+          - name: name
+            description: Product name
+          - name: sku
+            description: Stock keeping unit
+          - name: category_id
+            description: Foreign key to categories
+          - name: price
+            description: Selling price
+          - name: cost
+            description: Cost price
+
+      - name: customers
+        description: Customer master data (intentionally missing segment - GAP_002)
+        columns:
+          - name: id
+            description: Unique customer identifier
+            tests:
+              - unique
+              - not_null
+          - name: name
+            description: Customer full name
+          - name: email
+            description: Customer email
+          - name: created_at
+            description: Account creation date
+          - name: region_id
+            description: Customer home region
+          - name: total_revenue
+            description: Denormalized lifetime revenue (GAP_006 - ambiguous with orders.total_amount)
+
+      - name: orders
+        description: Order transactions (intentionally missing fiscal_quarter - GAP_001)
+        columns:
+          - name: id
+            description: Unique order identifier
+            tests:
+              - unique
+              - not_null
+          - name: customer_id
+            description: Foreign key to customers
+          - name: order_date
+            description: Date order was placed
+          - name: total_amount
+            description: Order total (GAP_006 - ambiguous with customers.total_revenue)
+          - name: status
+            description: Order status (completed, cancelled, pending)
+            tests:
+              - accepted_values:
+                  values: ['completed', 'cancelled', 'pending']
+          - name: region_id
+            description: Region where order was placed
+
+      - name: order_items
+        description: Order line items
+        columns:
+          - name: id
+            description: Unique line item identifier
+            tests:
+              - unique
+              - not_null
+          - name: order_id
+            description: Foreign key to orders
+          - name: product_id
+            description: Foreign key to products
+          - name: quantity
+            description: Quantity ordered
+          - name: unit_price
+            description: Price per unit at time of order
+          - name: line_total
+            description: Total for this line item

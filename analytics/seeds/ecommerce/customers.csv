@@ -1,0 +1,26 @@
+id,name,email,created_at,region_id,total_revenue
+1,John Smith,john.smith@example.com,2022-03-15,1,52450.75
+2,Alice Johnson,alice.j@company.org,2022-06-20,2,38920.50
+3,Robert Williams,rwilliams@email.net,2022-09-10,3,24680.25
+4,Maria Garcia,maria.g@business.com,2022-11-05,4,18540.00
+5,David Chen,dchen@corp.io,2023-01-18,5,45230.80
+6,Sarah Brown,sbrown@mail.com,2023-03-22,6,12890.45
+7,Michael Lee,mlee@work.org,2023-05-14,7,31450.60
+8,Emily Davis,edavis@company.net,2023-07-08,8,8920.30
+9,James Wilson,jwilson@email.com,2023-08-25,9,56780.90
+10,Jennifer Martinez,jmartinez@corp.com,2023-09-12,10,15340.25
+11,Christopher Taylor,ctaylor@business.org,2023-10-30,11,22450.75
+12,Amanda Anderson,aanderson@mail.net,2023-11-15,12,9870.40
+13,Daniel Thomas,dthomas@work.com,2023-12-01,1,67890.55
+14,Michelle Jackson,mjackson@email.org,2023-12-20,2,3450.80
+15,Kevin White,kwhite@company.io,2024-01-05,3,28760.30
+16,Lisa Harris,lharris@corp.net,2024-01-25,4,41230.65
+17,Brian Clark,bclark@business.com,2024-02-10,5,5680.90
+18,Nicole Lewis,nlewis@mail.org,2024-02-28,6,19450.25
+19,Steven Robinson,srobinson@work.net,2024-03-15,7,33780.40
+20,Rachel Walker,rwalker@email.io,2024-04-01,8,11230.55
+21,Andrew Hall,ahall@company.com,2024-04-20,9,48920.70
+22,Stephanie Allen,sallen@corp.org,2024-05-08,10,7560.85
+23,Joshua Young,jyoung@business.net,2024-05-25,11,25340.20
+24,Ashley King,aking@mail.com,2024-06-12,12,14780.95
+25,Brandon Wright,bwright@work.io,2024-07-01,1,2340.60

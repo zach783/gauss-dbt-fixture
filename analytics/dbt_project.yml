@@ -1,0 +1,80 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'analytics'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'analytics'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring seeds
+# E-commerce domain seed data for evaluation testing
+seeds:
+  analytics:
+    ecommerce:
+      +schema: ecommerce_raw
+      products:
+        +column_types:
+          price: FLOAT64
+          cost: FLOAT64
+      customers:
+        +column_types:
+          total_revenue: FLOAT64
+      orders:
+        +column_types:
+          total_amount: FLOAT64
+      order_items:
+        +column_types:
+          unit_price: FLOAT64
+          line_total: FLOAT64
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# E-commerce domain models aligned with evaluation seeding
+# Intentional gaps preserved: GAP_001-006 (see plan documentation)
+models:
+  analytics:
+    # Staging layer - views for raw data transformations
+    staging:
+      +materialized: view
+      +schema: staging
+      ecommerce:
+        +tags: ['ecommerce']
+
+    # Intermediate layer - views for business logic
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+      sales:
+        +tags: ['ecommerce', 'sales']
+      customer:
+        +tags: ['ecommerce', 'customer']
+      product:
+        +tags: ['ecommerce', 'product']
+
+    # Marts layer - tables for final business models
+    marts:
+      +schema: marts
+      core:
+        +materialized: table
+        +tags: ['ecommerce', 'dimension']
+      sales:
+        +materialized: table
+        +tags: ['ecommerce', 'fact']

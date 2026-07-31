@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: |
+      Customer dimension table with activity metrics.
+      Note: Intentionally missing customer_segment (GAP_002) and customer_lifetime_value (GAP_005).
+      Revenue data is available but ambiguous between total_revenue and order-derived revenue (GAP_006).
+    columns:
+      - name: customer_id
+        description: Unique customer identifier
+        tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: Customer full name
+      - name: customer_email
+        description: Customer email address
+      - name: created_at
+        description: Account creation date
+      - name: region_id
+        description: Customer home region
+      - name: total_revenue
+        description: Denormalized lifetime revenue from customer master
+      - name: customer_age_days
+        description: Days since account creation
+      - name: tenure_months
+        description: Months since account creation
+      - name: total_order_count
+        description: Total number of orders placed
+      - name: completed_order_count
+        description: Number of completed orders
+      - name: completed_order_revenue
+        description: Revenue from completed orders
+      - name: activity_status
+        description: Basic activity classification (active, at_risk, dormant, never_ordered)
+
+  - name: dim_products
+    description: Product dimension with category hierarchy and margin calculations.
+    columns:
+      - name: product_id
+        description: Unique product identifier
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: Product display name
+      - name: product_sku
+        description: Stock keeping unit
+      - name: category_id
+        description: Product category
+      - name: category_name
+        description: Category display name
+      - name: category_path
+        description: Full category hierarchy path
+      - name: margin_percent
+        description: Profit margin percentage
+
+  - name: dim_regions
+    description: |
+      Region dimension table.
+      Note: Intentionally missing country relationship (GAP_004).
+    columns:
+      - name: region_id
+        description: Unique region identifier
+        tests:
+          - unique
+          - not_null
+      - name: region_name
+        description: Region display name
+      - name: implied_continent
+        description: Derived continent from region name pattern

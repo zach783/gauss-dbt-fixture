@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: |
+      Order fact table with financial metrics.
+      Note: Intentionally missing fiscal_quarter (GAP_001).
+    columns:
+      - name: order_id
+        description: Unique order identifier
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Customer who placed the order
+      - name: order_date
+        description: Date order was placed
+      - name: order_year
+        description: Year extracted from order date
+      - name: order_month
+        description: Month extracted from order date
+      - name: order_total
+        description: Total order amount
+      - name: order_status
+        description: Current order status
+      - name: is_completed
+        description: Boolean flag for completed orders
+      - name: order_profit
+        description: Calculated profit for the order
+
+  - name: fct_order_items
+    description: Order line item fact table for product-level analysis.
+    columns:
+      - name: order_item_id
+        description: Unique line item identifier
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Parent order
+      - name: product_id
+        description: Product ordered
+      - name: quantity
+        description: Quantity ordered
+      - name: line_total
+        description: Total for this line item
+      - name: item_profit
+        description: Calculated profit for this line item
+
+  - name: fct_monthly_revenue
+    description: |
+      Monthly revenue aggregation fact table.
+      Note: Intentionally missing fiscal_quarter aggregation (GAP_001).
+    columns:
+      - name: order_year
+        description: Year
+      - name: order_month
+        description: Month
+      - name: region_id
+        description: Region
+      - name: completed_revenue
+        description: Revenue from completed orders
+      - name: mom_revenue_change
+        description: Month-over-month revenue change
